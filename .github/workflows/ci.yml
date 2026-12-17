@@ -1,0 +1,126 @@
+name: Yuupz LMS CI/CD
+
+on:
+  pull_request:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  quality:
+    name: Quality and production build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BETTER_AUTH_SECRET: yuupz-ci-only-secret-not-for-production-32chars
+      BETTER_AUTH_URL: http://127.0.0.1:3000
+      SEED_DEMO_DATA: "false"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Generate route types
+        run: npm run typegen
+
+      - name: Check TypeScript
+        run: npm run typecheck
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build production app
+        run: npm run build
+
+  e2e:
+    name: Browser E2E (Chromium + MongoDB replica set)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      BETTER_AUTH_SECRET: yuupz-e2e-only-secret-not-for-production-32chars
+      BETTER_AUTH_URL: http://localhost:3100
+      MONGODB_URI: mongodb://127.0.0.1:27017/?replicaSet=rs0
+      MONGODB_DB: yuupz_lms_e2e
+      E2E_ALLOW_DB_RESET: "true"
+      PLAYWRIGHT_BASE_URL: http://localhost:3100
+      SEED_DEMO_DATA: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Start disposable MongoDB replica set
+        run: |
+          docker run --detach --name yuupz-lms-e2e-mongo \
+            --publish 127.0.0.1:27017:27017 \
+            mongo:8.0 --replSet rs0 --bind_ip_all
+
+          for attempt in {1..30}; do
+            if docker exec yuupz-lms-e2e-mongo mongosh --quiet --eval 'db.adminCommand({ ping: 1 }).ok' | grep -q '1'; then
+              break
+            fi
+            sleep 1
+          done
+
+          docker exec yuupz-lms-e2e-mongo mongosh --quiet --eval \
+            'rs.initiate({ _id: "rs0", members: [{ _id: 0, host: "127.0.0.1:27017" }] })'
+
+          for attempt in {1..30}; do
+            if docker exec yuupz-lms-e2e-mongo mongosh --quiet --eval \
+              'try { quit(db.hello().isWritablePrimary ? 0 : 1) } catch { quit(1) }'; then
+              exit 0
+            fi
+            sleep 1
+          done
+
+          echo "MongoDB replica set did not become writable in time." >&2
+          exit 1
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium and system dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Reset the disposable database and run browser tests
+        run: npm run e2e
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Remove the disposable MongoDB container
+        if: always()
+        run: docker rm --force yuupz-lms-e2e-mongo || true

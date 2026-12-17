@@ -1,0 +1,206 @@
+.page {
+  --login-background: #f4f5ff;
+  --login-ink: #172a4a;
+  --login-muted: #5d6d86;
+  --login-border: #e2e9f5;
+  --login-surface: #ffffff;
+
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  align-content: safe center;
+  align-items: center;
+  justify-items: center;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+  padding-top: max(1.25rem, env(safe-area-inset-top, 0px));
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+  background: var(--login-background);
+  color: var(--login-ink);
+}
+
+.layout {
+  display: grid;
+  width: min(100%, 60rem);
+  gap: 1rem;
+}
+
+.brandPanel {
+  display: flex;
+  width: min(100%, 30rem);
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-inline: auto;
+}
+
+.brandBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.mobileCaption {
+  margin: 0;
+  color: var(--login-muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.welcomeCopy {
+  display: none;
+}
+
+.formCard {
+  width: min(100%, 30rem);
+  min-width: 0;
+  margin-inline: auto;
+  padding: 1.25rem;
+  border: 1px solid var(--login-border);
+  border-radius: 1.5rem;
+  background: var(--login-surface);
+  box-shadow: 0 12px 34px rgb(24 50 96 / 8%);
+}
+
+.backLink {
+  display: flex;
+  width: fit-content;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding-inline: 0;
+  border-radius: 0.75rem;
+  color: var(--login-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  outline: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.backLink:hover {
+  background: #eef2ff;
+  color: #0b4fca;
+}
+
+.backLink:focus-visible {
+  outline: 3px solid rgb(11 79 202 / 32%);
+  outline-offset: 2px;
+}
+
+.eyebrow {
+  margin: 0 0 0.625rem;
+  color: #0b4fca;
+  font-size: 0.6875rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0;
+  color: var(--login-ink);
+  font-size: clamp(1.625rem, 4vw, 1.875rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+.description {
+  max-width: 28rem;
+  margin: 0.5rem 0 1.5rem;
+  color: var(--login-muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 40rem) {
+  .formCard {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 56rem) {
+  .page {
+    align-content: center;
+    align-items: center;
+  }
+
+  .layout {
+    grid-template-columns: minmax(17rem, 0.9fr) minmax(24rem, 1.1fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .brandPanel {
+    width: 100%;
+    align-self: center;
+    padding: 1rem 0.5rem;
+  }
+
+  .brandBlock {
+    gap: 1.75rem;
+  }
+
+  .mobileCaption {
+    display: none;
+  }
+
+  .welcomeCopy {
+    display: block;
+    max-width: 24rem;
+  }
+
+  .welcomeEyebrow {
+    margin: 0 0 0.875rem;
+    color: #0b4fca;
+    font-size: 0.6875rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .welcomeHeading {
+    margin: 0;
+    color: var(--login-ink);
+    font-size: clamp(2rem, 3.6vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 1.05;
+  }
+
+  .welcomeDescription {
+    max-width: 21rem;
+    margin: 1rem 0 0;
+    color: var(--login-muted);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backLink {
+    transition: none;
+  }
+}
+
+:global(.dark) .page {
+  --login-background: #111a2b;
+  --login-ink: #eef3ff;
+  --login-muted: #acb8cd;
+  --login-border: #2c3b56;
+  --login-surface: #172338;
+}
+
+:global(.dark) .backLink:hover {
+  background: #22334f;
+  color: #a9c4ff;
+}
+
+:global(.dark) .eyebrow,
+:global(.dark) .welcomeEyebrow {
+  color: #a9c4ff;
+}

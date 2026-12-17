@@ -1,0 +1,654 @@
+.teacherDashboard,
+.leadershipDashboard {
+  container: role-dashboard / inline-size;
+  display: grid;
+  min-width: 0;
+  min-height: calc(100dvh - 4rem);
+  gap: 1.25rem;
+  margin: -1.5rem -1rem;
+  padding: 1rem 1rem 2rem;
+  color: var(--foreground);
+  background: color-mix(in oklch, var(--background) 88%, #e5edff);
+}
+
+.teacherDashboard > *,
+.leadershipDashboard > * {
+  width: 100%;
+  max-width: 80rem;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+@media (min-width: 40rem) {
+  .teacherDashboard,
+  .leadershipDashboard {
+    gap: 1.5rem;
+    margin: -2rem -1.5rem;
+    padding: 1.5rem 1.5rem 2.5rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  .teacherDashboard,
+  .leadershipDashboard {
+    margin: -2.25rem -2.5rem;
+    padding: 2.25rem 2.5rem 3rem;
+  }
+}
+
+.hero {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1.2rem;
+  overflow: hidden;
+  padding: 1.2rem;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 1.4rem;
+  color: #fff;
+  background: linear-gradient(112deg, #064bc8 0%, #0d57d5 57%, #2f72e5 100%);
+  box-shadow: 0 10px 26px rgb(15 66 154 / 15%);
+}
+
+.heroCopy {
+  min-width: 0;
+}
+
+.heroEyebrow {
+  display: inline-flex;
+  min-height: 1.5rem;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid rgb(255 255 255 / 27%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.heroGreeting {
+  margin-top: 0.8rem;
+  color: rgb(255 255 255 / 89%);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.heroTitle {
+  margin-top: 0.2rem;
+  overflow-wrap: anywhere;
+  font-family: var(--font-heading);
+  font-size: clamp(1.55rem, 4.5vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+.heroDescription {
+  max-width: 40rem;
+  margin-top: 0.5rem;
+  color: rgb(255 255 255 / 89%);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.heroActions {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 0.6rem;
+}
+
+.heroActionsSolo {
+  grid-template-columns: auto;
+  justify-content: start;
+}
+
+.heroAction {
+  display: flex;
+  min-width: 0;
+  min-height: 3.25rem;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 0.9rem;
+  color: #fff;
+  background: rgb(255 255 255 / 12%);
+  outline: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.heroAction:hover {
+  border-color: rgb(255 255 255 / 35%);
+  background: rgb(255 255 255 / 19%);
+}
+
+.heroAction:focus-visible,
+.heroRefresh:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.heroActionIcon {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.7rem;
+  color: #0b4fca;
+  background: #fff;
+}
+
+.heroRefresh {
+  min-height: 3.25rem;
+  align-self: stretch;
+  padding-inline: 0.75rem;
+  border-color: rgb(255 255 255 / 35%);
+  color: #fff;
+  background: rgb(255 255 255 / 8%);
+}
+
+.heroRefresh:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 17%);
+}
+
+.section {
+  display: grid;
+  min-width: 0;
+  gap: 0.75rem;
+}
+
+.sectionHeading,
+.panelHeader {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sectionEyebrow {
+  color: var(--primary);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.sectionTitle {
+  margin-top: 0.2rem;
+  overflow-wrap: anywhere;
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+
+.metricGrid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.metricCard {
+  display: flex;
+  min-width: 0;
+  min-height: 7.25rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 1.05rem;
+  background: var(--card);
+  box-shadow: 0 3px 12px rgb(23 48 92 / 3%);
+}
+
+.metricIcon,
+.quickActionIcon,
+.taskIcon,
+.courseIcon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--primary);
+  background: var(--secondary);
+}
+
+.metricIcon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.8rem;
+}
+
+.metricCopy {
+  display: grid;
+  min-width: 0;
+  gap: 0.16rem;
+}
+
+.metricValue {
+  overflow-wrap: anywhere;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.metricLabel {
+  overflow-wrap: anywhere;
+  color: var(--muted-foreground);
+  font-size: 0.68rem;
+  line-height: 1.3;
+}
+
+.quickActionGrid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+.quickAction {
+  display: flex;
+  min-width: 0;
+  min-height: 4rem;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  color: var(--foreground);
+  background: var(--card);
+  outline: none;
+  box-shadow: 0 3px 12px rgb(23 48 92 / 3%);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.quickAction:hover,
+.taskItem:hover {
+  border-color: color-mix(in oklch, var(--primary) 24%, var(--border));
+  background: color-mix(in oklch, var(--secondary) 42%, var(--card));
+}
+
+.quickAction:focus-visible,
+.sectionLink:focus-visible,
+.inlineLink:focus-visible,
+.taskItem:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.quickActionIcon,
+.taskIcon,
+.courseIcon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+}
+
+.quickActionTitle,
+.quickActionDetail {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.quickActionTitle {
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.quickActionDetail {
+  margin-top: 0.15rem;
+  color: var(--muted-foreground);
+  font-size: 0.65rem;
+  line-height: 1.35;
+}
+
+.itemArrow {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  color: var(--muted-foreground);
+  transition: transform 150ms ease;
+}
+
+.quickAction:hover .itemArrow,
+.courseItem:hover .itemArrow {
+  transform: translateX(0.15rem);
+}
+
+.teacherContentGrid,
+.leadershipContentGrid {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+}
+
+.panel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  background: var(--card);
+  box-shadow: 0 3px 14px rgb(23 48 92 / 3%);
+}
+
+.panelHeader {
+  min-height: 4.25rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sectionLink,
+.inlineLink {
+  display: inline-flex;
+  min-height: 2.75rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.6rem;
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1.3;
+  outline: none;
+}
+
+.sectionLink:hover,
+.inlineLink:hover {
+  background: var(--secondary);
+}
+
+.panelBody,
+.list {
+  display: grid;
+  min-width: 0;
+  gap: 0.6rem;
+  padding: 0.75rem;
+}
+
+.taskItem,
+.courseItem {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  color: var(--foreground);
+  background: var(--background);
+  outline: none;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.itemCopy {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 auto;
+  gap: 0.18rem;
+}
+
+.itemMeta {
+  color: var(--primary);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.itemTitle,
+.itemContext {
+  overflow-wrap: anywhere;
+}
+
+.itemTitle {
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.itemContext {
+  color: var(--muted-foreground);
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+.taskCount {
+  max-width: 6.2rem;
+  flex: 0 0 auto;
+  padding: 0.35rem 0.5rem;
+  border-radius: 999px;
+  color: var(--primary);
+  background: var(--secondary);
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.emptyPanel,
+.emptyState,
+.panelMessage {
+  padding: 1rem;
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.emptyPanel h3 {
+  color: var(--foreground);
+}
+
+.inlineLink {
+  min-height: 2.5rem;
+  margin-top: 0.45rem;
+  margin-left: -0.5rem;
+}
+
+.inlineError,
+.errorNotice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--brand-coral-border);
+  border-radius: 0.9rem;
+  color: var(--brand-coral-foreground);
+  background: var(--brand-coral-soft);
+  font-size: 0.8rem;
+}
+
+.moreCourses {
+  padding: 0.3rem 0.75rem 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.7rem;
+}
+
+.metricSkeleton {
+  width: 100%;
+  height: 5.25rem;
+}
+
+.taskSkeleton {
+  height: 5rem;
+}
+
+.courseSkeleton {
+  height: 3.75rem;
+}
+
+.skeleton {
+  border-radius: 0.8rem;
+  background: linear-gradient(100deg, var(--muted) 20%, var(--secondary) 40%, var(--muted) 60%);
+  background-size: 200% 100%;
+  animation: role-shimmer 1.35s ease-in-out infinite;
+}
+
+.leadershipMetrics {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.leadershipActions {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+.leadershipActions.leadershipActionsSingle {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.leadershipAction {
+  min-height: 3.75rem;
+}
+
+.leadershipContentGrid > * {
+  min-width: 0;
+}
+
+.leadershipCourseReport {
+  min-width: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.leadershipCourseSelect {
+  width: 100%;
+  max-width: 32rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: 0 3px 12px rgb(23 48 92 / 3%);
+}
+
+.skeletonMetricGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.skeletonMetricCard {
+  min-height: 7.25rem;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 1.05rem;
+  background: var(--card);
+}
+
+@keyframes role-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@container role-dashboard (min-width: 34rem) {
+  .quickActionGrid,
+  .leadershipActions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container role-dashboard (min-width: 48rem) {
+  .hero {
+    min-height: 12rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem 1.75rem;
+  }
+
+  .heroCopy {
+    flex: 1 1 auto;
+  }
+
+  .heroActions {
+    width: min(22rem, 44%);
+    flex: 0 1 22rem;
+  }
+}
+
+@container role-dashboard (min-width: 58rem) {
+  .teacherContentGrid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 0.85fr);
+    align-items: start;
+  }
+
+  .leadershipContentGrid {
+    grid-template-columns: minmax(16rem, 0.78fr) minmax(0, 1.5fr);
+    align-items: start;
+  }
+
+  .leadershipActions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container role-dashboard (min-width: 70rem) {
+  .metricGrid,
+  .leadershipMetrics,
+  .quickActionGrid,
+  .leadershipActions {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container role-dashboard (max-width: 22rem) {
+  .metricGrid,
+  .leadershipMetrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .taskItem {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .taskCount {
+    margin-left: 2.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroAction,
+  .quickAction,
+  .courseItem,
+  .taskItem,
+  .itemArrow {
+    transition: none;
+  }
+
+  .skeleton {
+    animation: none;
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts",
+    "next-local-memory-build/types/**/*.ts",
+    "next-local-memory-build/dev/types/**/*.ts",
+    "next-local-memory-build-3002/types/**/*.ts",
+    "next-local-memory-build-3002/dev/types/**/*.ts",
+    "next-local-memory-build-3003/types/**/*.ts",
+    "next-local-memory-build-3003/dev/types/**/*.ts",
+    "next-local-memory-build-3102/types/**/*.ts",
+    "next-local-memory-build-3102/dev/types/**/*.ts",
+    "next-local-memory-build-3100/types/**/*.ts",
+    "next-local-memory-build-3100/dev/types/**/*.ts",
+    "next-local-memory-build-3110/types/**/*.ts",
+    "next-local-memory-build-3110/dev/types/**/*.ts",
+    "next-local-memory-build-3120/types/**/*.ts",
+    "next-local-memory-build-3120/dev/types/**/*.ts",
+    "next-local-memory-build-3140/types/**/*.ts",
+    "next-local-memory-build-3140/dev/types/**/*.ts",
+    "next-local-memory-build-3193/types/**/*.ts",
+    "next-local-memory-build-3193/dev/types/**/*.ts",
+    "next-local-memory-build-3210/types/**/*.ts",
+    "next-local-memory-build-3210/dev/types/**/*.ts",
+    "next-local-memory-build-3267/types/**/*.ts",
+    "next-local-memory-build-3267/dev/types/**/*.ts"
+  ],
+  "exclude": ["node_modules"]
+}
